@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Thushan Menaka Wijesekara | Full-Stack Web Developer and IT Intern Candidate portfolio."
+    />
+    <title>Thushan Menaka Wijesekara | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+
+      <header class="site-header">
+        <div class="container nav-wrap">
+          <a href="#home" class="brand">TMW</a>
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a class="button button-small" href="mailto:wijesekaragwtm@gmail.com">Hire Me</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <p class="eyebrow">IT Intern Candidate | Full-Stack Web Developer</p>
+              <h1>Thushan Menaka Wijesekara</h1>
+              <p class="subtitle">
+                Bridging analytical Physical Science foundations with practical Software
+                Engineering and IT Infrastructure solutions.
+              </p>
+              <div class="hero-actions">
+                <a class="button" href="#projects">View Projects</a>
+                <a class="button button-secondary" href="mailto:wijesekaragwtm@gmail.com">Contact Me</a>
+              </div>
+              <ul class="quick-info">
+                <li>📍 Udawalawa, Sri Lanka</li>
+                <li>📞 +94 78 254 9500</li>
+                <li>✉️ wijesekaragwtm@gmail.com</li>
+              </ul>
+            </div>
+
+            <div class="profile-card">
+              <div class="avatar-ring">
+                <div class="avatar-inner">TM</div>
+              </div>
+              <div class="card-content">
+                <span class="mini-label">Currently pursuing</span>
+                <h3>BIT @ University of Moratuwa</h3>
+                <p>BSc in Physical Science @ University of Jaffna</p>
+                <div class="stats-grid">
+                  <div>
+                    <strong>2</strong>
+                    <span>Degrees</span>
+                  </div>
+                  <div>
+                    <strong>3+</strong>
+                    <span>Years of experience</span>
+                  </div>
+                  <div>
+                    <strong>1</strong>
+                    <span>Core project</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="about">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">About me</p>
+              <h2>Analytical thinker. Practical builder.</h2>
+            </div>
+            <div class="about-grid">
+              <div class="about-copy">
+                <p>
+                  I am a driven, adaptable, and technically versatile IT undergraduate
+                  pursuing a Bachelor of Information Technology at the University of
+                  Moratuwa and a Bachelor of Science in Physical Science at the University
+                  of Jaffna. This dual-degree path blends rigorous problem solving with
+                  hands-on software engineering.
+                </p>
+                <p>
+                  My experience spans hardware and software diagnostics, front-desk
+                  operations, and web application development. I enjoy creating database-driven
+                  applications that solve real-world operational problems and turn manual
+                  workflows into efficient digital systems.
+                </p>
+              </div>
+              <div class="info-panel">
+                <h3>What I do</h3>
+                <ul>
+                  <li>Web application development</li>
+                  <li>Database design & management</li>
+                  <li>Technical support & IT infrastructure</li>
+                  <li>System analysis & problem solving</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section alt" id="skills">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Core competencies</p>
+              <h2>Technical and professional strengths</h2>
+            </div>
+            <div class="skills-grid">
+              <article class="skill-card">
+                <h3>Programming & Web</h3>
+                <ul>
+                  <li>PHP</li>
+                  <li>Python</li>
+                  <li>Java</li>
+                  <li>C#</li>
+                  <li>SQL</li>
+                  <li>HTML5 & CSS3</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h3>Database & backend</h3>
+                <ul>
+                  <li>MySQL</li>
+                  <li>Relational design</li>
+                  <li>CRUD operations</li>
+                  <li>RBAC</li>
+                  <li>Session authentication</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h3>IT systems & support</h3>
+                <ul>
+                  <li>PC & mobile troubleshooting</li>
+                  <li>OS installation & setup</li>
+                  <li>Driver & software deployment</li>
+                  <li>Preventive maintenance</li>
+                </ul>
+              </article>
+              <article class="skill-card">
+                <h3>Soft skills</h3>
+                <ul>
+                  <li>Leadership</li>
+                  <li>Teamwork</li>
+                  <li>Time management</li>
+                  <li>Cross-cultural communication</li>
+                  <li>Problem solving</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="projects">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Featured work</p>
+              <h2>Projects and academic work</h2>
+            </div>
+            <article class="project-card highlight">
+              <div class="project-copy">
+                <p class="project-type">Full-Stack Developer | 2025 - Present</p>
+                <h3>Chemical Lab Inventory & Tracking System</h3>
+                <p>
+                  A web-based solution for managing lab chemicals, tracking inventory,
+                  monitoring expiry dates, and controlling access across administrators and staff.
+                </p>
+                <ul>
+                  <li>Role-based access control for secure lab operations</li>
+                  <li>Inventory tracking, supplier records, and usage logs</li>
+                  <li>Expiry monitoring and reporting for compliance</li>
+                  <li>Responsive UI built with HTML5 and CSS3</li>
+                </ul>
+                <div class="chip-row">
+                  <span>PHP</span>
+                  <span>MySQL</span>
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section alt" id="experience">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Professional journey</p>
+              <h2>Experience</h2>
+            </div>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-badge"></div>
+                <div class="timeline-content">
+                  <p class="timeline-meta">2022 - 2023</p>
+                  <h3>Receptionist & Front-Desk Coordinator</h3>
+                  <p class="employer">Extrovert Cafe – Bahrain</p>
+                  <ul>
+                    <li>Managed front-desk operations in a multilingual environment</li>
+                    <li>Handled scheduling, reservations, and client inquiries</li>
+                    <li>Operated POS systems with precise cash reconciliation</li>
+                  </ul>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <div class="timeline-badge"></div>
+                <div class="timeline-content">
+                  <p class="timeline-meta">2021 - 2022</p>
+                  <h3>Computer & Mobile Repair Technician</h3>
+                  <p class="employer">PC Tech – Embilipitiya, Sri Lanka</p>
+                  <ul>
+                    <li>Diagnosed and repaired hardware and software faults</li>
+                    <li>Configured OS, drivers, and system updates</li>
+                    <li>Maintained structured repair logs and inventory tracking</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="education">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Education</p>
+              <h2>Dual-degree academic path</h2>
+            </div>
+            <div class="edu-grid">
+              <article class="edu-card">
+                <p class="timeline-meta">2025 - Present</p>
+                <h3>Bachelor of Information Technology (BIT)</h3>
+                <p>University of Moratuwa – CODL</p>
+                <span>Expected graduation: 2028</span>
+              </article>
+              <article class="edu-card">
+                <p class="timeline-meta">2023 - 2026</p>
+                <h3>BSc in Physical Science</h3>
+                <p>University of Jaffna</p>
+                <span>Focus: mathematics, physics, scientific problem-solving</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section alt" id="certifications">
+          <div class="container">
+            <div class="section-heading">
+              <p class="eyebrow">Professional development</p>
+              <h2>Certifications & training</h2>
+            </div>
+            <div class="cert-grid">
+              <div>Mastering Time Management for Students</div>
+              <div>Computer Hardware Repair & Maintenance</div>
+              <div>Customer Service & POS Operations Excellence</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="container contact-wrap">
+            <div>
+              <p class="eyebrow">Get in touch</p>
+              <h2>Let’s build something useful.</h2>
+            </div>
+            <div class="contact-links">
+              <a href="mailto:wijesekaragwtm@gmail.com">wijesekaragwtm@gmail.com</a>
+              <a href="https://github.com/Wijesekaragwtm" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://lk.linkedin.com/in/thushan-menaka-2551602a1" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-wrap">
+          <p>© 2026 Thushan Menaka Wijesekara</p>
+          <p>Designed for a modern, technical portfolio presence.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
