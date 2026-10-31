@@ -1,24 +1,1297 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Thushan Menaka Wijesekara | Full-Stack Web Developer and IT Intern Candidate portfolio."
-    />
-    <meta name="theme-color" content="#0f172a" />
-    <title>Thushan Menaka Wijesekara | Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/svg+xml" href="/profile-portrait.svg" />
-    <script type="module" src="/src/main.jsx"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thushan Menaka Wijesekara | IT Undergraduate & Web Developer Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        emerald: {
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and subtle glow effects */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.15) 0%, rgba(15, 23, 42, 0) 70%);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 6s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-5 py-3.5 rounded-xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 border border-emerald-400/30">
+        <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full glass-card bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                    TM
+                </div>
+                <div>
+                    <span class="font-bold text-base tracking-tight block leading-none text-slate-900 dark:text-white">Thushan Menaka</span>
+                    <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">BIT @ UoM | BSc @ UoJ</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#education" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Education</a>
+                <a href="#experience" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+                <a href="#contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2.5">
+                <button onclick="openMarkdownModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-white dark:hover:bg-emerald-500 dark:hover:text-slate-950 transition-all shadow-sm">
+                    <i data-lucide="file-code" class="w-4 h-4"></i>
+                    <span>Copilot <code class="font-mono">.md</code></span>
+                </button>
+
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors">
+                    <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4 hidden"></i>
+                    <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">About & Services</a>
+            <a href="#skills" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">Skills & Languages</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">Featured Projects</a>
+            <a href="#education" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">Dual-Degree Education</a>
+            <a href="#experience" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">Work Experience</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-500/10 hover:text-emerald-500">References & Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative overflow-hidden">
+        <!-- Ambient Background Glow -->
+        <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+
+        <!-- HERO SECTION -->
+        <section id="about" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 md:pt-20 md:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Intro & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>ACTIVELY SEEKING IT / SOFTWARE ENGINEERING INTERNSHIP</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs sm:text-sm font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                            Gajasinghe Wijesekara Thushan Menaka Wijesekara
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Thushan Menaka <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">Wijesekara</span>
+                        </h1>
+                    </div>
+
+                    <!-- Role Pills -->
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="code-2" class="w-4 h-4 text-emerald-500"></i> Full-Stack Web Developer
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-500"></i> BIT @ Univ. of Moratuwa
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="atom" class="w-4 h-4 text-emerald-500"></i> BSc Physical Science @ Univ. of Jaffna
+                        </span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        A driven and technically versatile undergraduate simultaneously pursuing a <strong>Bachelor of Information Technology (BIT)</strong> at the University of Moratuwa and a <strong>BSc in Physical Science</strong> at the University of Jaffna. Combining rigorous quantitative and analytical reasoning with hands-on software engineering, relational database design, and international customer-facing & technical support experience across <strong>Sri Lanka and Bahrain</strong>.
+                    </p>
+
+                    <!-- Quick Contact Metadata Bar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm text-slate-600 dark:text-slate-300">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <span>42 R.E.T Junction, Udawalawa, Sri Lanka</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <a href="tel:+94782549500" class="hover:text-emerald-500 transition-colors">+94 78 254 9500</a>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <a href="mailto:wijesekaragwtm@gmail.com" class="hover:text-emerald-500 transition-colors truncate">wijesekaragwtm@gmail.com</a>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                            </div>
+                            <a href="https://github.com/Wijesekaragwtm" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors font-mono text-xs sm:text-sm">github.com/Wijesekaragwtm</a>
+                        </div>
+                    </div>
+
+                    <!-- Primary Action CTAs -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-4">
+                        <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition-all transform hover:-translate-y-0.5">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="openMarkdownModal()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 shadow-sm transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Copy Enhanced <code class="font-mono text-xs">portfolio.md</code></span>
+                        </button>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+                            <span>Contact & References</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Profile & Dual-Degree Highlight Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Backdrop -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 opacity-30 blur-xl animate-pulse-slow"></div>
+                        
+                        <div class="relative rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8 shadow-2xl space-y-6">
+                            <!-- Top Profile Header -->
+                            <div class="flex items-center gap-5">
+                                <!-- Stylized Avatar with Initials & Status -->
+                                <div class="relative shrink-0">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-slate-900 p-0.5 shadow-lg">
+                                        <div class="w-full h-full rounded-[14px] bg-slate-900 flex flex-col items-center justify-center text-white">
+                                            <span class="text-2xl sm:text-3xl font-extrabold tracking-wider text-emerald-400">TMW</span>
+                                            <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-0.5">IT & BSc</span>
+                                        </div>
+                                    </div>
+                                    <span title="Available for Internship" class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-4 border-white dark:border-slate-900"></span>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <span class="inline-block text-xs font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
+                                        Dual-Degree Scholar
+                                    </span>
+                                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Thushan Menaka</h2>
+                                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                                        Software Engineering & Quantitative Sciences
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Key Highlights Grid -->
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/60 dark:border-slate-800/80">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">IT Degree</div>
+                                    <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">BIT @ UoM</div>
+                                    <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">2025 – 2028</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/60 dark:border-slate-800/80">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Science Degree</div>
+                                    <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">BSc @ UoJ</div>
+                                    <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">2023 – 2026</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/60 dark:border-slate-800/80">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Industry Exp.</div>
+                                    <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">2+ Years</div>
+                                    <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">Sri Lanka & Bahrain</div>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/60 dark:border-slate-800/80">
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Core Stack</div>
+                                    <div class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mt-0.5">PHP & MySQL</div>
+                                    <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">Python, Java, C#</div>
+                                </div>
+                            </div>
+
+                            <!-- Terminal-style Status Snippet -->
+                            <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs border border-slate-800 space-y-1.5">
+                                <div class="flex items-center justify-between text-slate-500 pb-1 border-b border-slate-800">
+                                    <span>profile_summary.json</span>
+                                    <span class="text-emerald-400">● Ready</span>
+                                </div>
+                                <div><span class="text-emerald-400">"focus"</span>: [</div>
+                                <div class="pl-4 text-amber-300">"Web Application Development",</div>
+                                <div class="pl-4 text-amber-300">"Database Design & System Analysis",</div>
+                                <div class="pl-4 text-amber-300">"IT Infrastructure & Network Admin"</div>
+                                <div>],</div>
+                                <div><span class="text-emerald-400">"languages_spoken"</span>: [<span class="text-sky-300">"Sinhala"</span>, <span class="text-sky-300">"English"</span>, <span class="text-sky-300">"Arabic"</span>]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- WHAT I DO / CORE COMPETENCIES -->
+            <div class="mt-20">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Areas of Interest & Expertise</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">What I Bring to Engineering Teams</h2>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                        Combining software architecture with hands-on hardware diagnostics and physical science analytical rigor.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Competency 1 -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout-template" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Web Application Dev</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Building responsive, full-stack web platforms using PHP, MySQL, HTML5, CSS3, and JavaScript with role-based access control.
+                        </p>
+                    </div>
+
+                    <!-- Competency 2 -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="database" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Database & System Analysis</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Designing normalized relational schemas, inventory tracking workflows, automated audit reporting, and structured data operations.
+                        </p>
+                    </div>
+
+                    <!-- Competency 3 -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">IT Infrastructure & Support</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Diagnosing PC/mobile hardware & software faults, configuring operating systems, network administration fundamentals, and user support.
+                        </p>
+                    </div>
+
+                    <!-- Competency 4 -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-xl">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="globe-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Cross-Cultural Operations</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Proven international hospitality, POS management, and multilingual communication experience across Sri Lanka and Bahrain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL & PROFESSIONAL SKILLS SECTION -->
+        <section id="skills" class="py-16 md:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Technical Arsenal & Competencies</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills, Languages & Tooling</h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
+                        Developed through University of Moratuwa BIT coursework, University of Jaffna Physical Science training, and hands-on technical roles.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left 7 Cols: Proficiency Bars & Programming Stack -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="terminal" class="w-5 h-5 text-emerald-500"></i> Core Technical Proficiency
+                            </h3>
+                            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Applied Metrics</span>
+                        </div>
+
+                        <div class="space-y-5">
+                            <!-- Skill Bar 1 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-800 dark:text-slate-200">PHP & Full-Stack Web Development</span>
+                                    <span class="font-mono text-emerald-600 dark:text-emerald-400">90%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar 2 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-800 dark:text-slate-200">HTML5, CSS3 & Responsive UI Design</span>
+                                    <span class="font-mono text-emerald-600 dark:text-emerald-400">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar 3 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-800 dark:text-slate-200">PC/Mobile Hardware Diagnostics & Technical Support</span>
+                                    <span class="font-mono text-emerald-600 dark:text-emerald-400">88%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar 4 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-800 dark:text-slate-200">MS Office Suite, POS & Data Operations</span>
+                                    <span class="font-mono text-emerald-600 dark:text-emerald-400">85%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Skill Bar 5 -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-1.5">
+                                    <span class="text-slate-800 dark:text-slate-200">MySQL & Relational Database Design</span>
+                                    <span class="font-mono text-emerald-600 dark:text-emerald-400">82%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-emerald-600 to-teal-400 rounded-full" style="width: 82%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Programming Languages & Technologies Tags -->
+                        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+                            <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+                                Programming Languages, Tools & Domains
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">PHP</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">Python</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">Java</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">C#</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-semibold">MySQL / SQL</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">HTML5 & CSS3</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">JavaScript</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Git & GitHub Actions</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">OS Configuration</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">System Analysis</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Network Administration</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Project Management</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Soft Skills & Spoken Languages -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Soft Skills Card -->
+                        <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-5">
+                                <i data-lucide="users" class="w-5 h-5 text-emerald-500"></i> Professional & Soft Skills
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Leadership & Teamwork</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Strategic Planning</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Time Management</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Problem Solving</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Cross-Cultural Comm.</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500 shrink-0"></i>
+                                    <span class="text-xs sm:text-sm font-medium">Customer Service</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spoken Languages Card -->
+                        <div class="bg-white dark:bg-slate-900 p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-5">
+                                <i data-lucide="languages" class="w-5 h-5 text-emerald-500"></i> Spoken Languages
+                            </h3>
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <div>
+                                        <div class="font-semibold text-sm text-slate-900 dark:text-white">Sinhala</div>
+                                        <div class="text-xs text-slate-500">Mother Tongue</div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">Native</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <div>
+                                        <div class="font-semibold text-sm text-slate-900 dark:text-white">English</div>
+                                        <div class="text-xs text-slate-500">Academic & Professional Working Language</div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">Proficient</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/60 dark:border-slate-800">
+                                    <div>
+                                        <div class="font-semibold text-sm text-slate-900 dark:text-white">Arabic</div>
+                                        <div class="text-xs text-slate-500">International Hospitality Experience (Bahrain)</div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-semibold">Basic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PROJECTS SECTION -->
+        <section id="projects" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Portfolio Showcase</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Featured Projects & Academic Work</h2>
+                </div>
+                <a href="https://github.com/Wijesekaragwtm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>Explore GitHub (@Wijesekaragwtm)</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project 1: Chemical Lab Inventory System -->
+                <div class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 overflow-hidden shadow-sm hover:shadow-2xl transition-all flex flex-col justify-between">
+                    <div>
+                        <!-- Top Banner Graphic -->
+                        <div class="h-48 bg-gradient-to-br from-emerald-900 via-slate-900 to-teal-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 opacity-10">
+                                <i data-lucide="flask-conical" class="w-44 h-44 text-emerald-400"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-semibold">
+                                    BIT 1st-Year Capstone • 2025 – Present
+                                </span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-950/60 text-slate-300 font-mono text-xs">
+                                    Full-Stack App
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                                    Chemical Lab Inventory System
+                                </h3>
+                                <p class="text-xs text-emerald-200/80 font-mono mt-1">
+                                    Bridging BSc Physical Science Lab Management with BIT Web Engineering
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Body Description -->
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A comprehensive web-based management system engineered to digitize chemical stock levels, daily usage logs, expiration date tracking, and supplier records for university and research laboratories.
+                            </p>
+
+                            <div class="space-y-2.5">
+                                <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Key Architecture & Features</h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>Security & Access Control:</strong> Multi-tier user authentication and Role-Based Access Control (RBAC) for lab administrators vs. general staff.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="file-Spreadsheet" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>Automated Reporting & Alerts:</strong> Tracks reagent shelf-life, chemical expiry notifications, and generates dynamic usage audit reports.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="database" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>Normalized MySQL Schema:</strong> Relational architecture linking chemical batches, hazard classifications, suppliers, and stock logs.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Tags -->
+                    <div class="px-6 sm:px-8 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">PHP</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">MySQL</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">CSS3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">RBAC</span>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i> Active Academic Project
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Udawalawe Safari Web Platform -->
+                <div class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 overflow-hidden shadow-sm hover:shadow-2xl transition-all flex flex-col justify-between">
+                    <div>
+                        <!-- Top Banner Graphic -->
+                        <div class="h-48 bg-gradient-to-br from-teal-900 via-slate-900 to-emerald-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 opacity-10">
+                                <i data-lucide="compass" class="w-44 h-44 text-teal-400"></i>
+                            </div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 font-mono text-xs font-semibold">
+                                    Open Source • GitHub Repository
+                                </span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-950/60 text-slate-300 font-mono text-xs">
+                                    Web Design & CI/CD
+                                </span>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+                                    Udawalawe Safari Web Platform
+                                </h3>
+                                <p class="text-xs text-teal-200/80 font-mono mt-1">
+                                    github.com/Wijesekaragwtm/udawalawe-safari
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Body Description -->
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                A responsive web platform designed to showcase wildlife safari tours, eco-tourism packages, and visitor information in my hometown of Udawalawa, Sri Lanka—connecting local tour operators with global travelers.
+                            </p>
+
+                            <div class="space-y-2.5">
+                                <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Key Architecture & Features</h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="smartphone" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>Responsive Tourism UI:</strong> Mobile-first visual storytelling and tour package presentation optimized for travelers on the go.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="git-branch" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>GitHub Workflow Integration:</strong> Structured repository utilizing automated GitHub workflows and version control best practices.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i data-lucide="globe" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                        <span><strong>Community Digital Impact:</strong> Supports local Udawalawa safari guides and hospitality businesses with modern web visibility.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Tags & External Repo Link -->
+                    <div class="px-6 sm:px-8 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">CSS3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-medium">GitHub Actions</span>
+                        </div>
+                        <a href="https://github.com/Wijesekaragwtm/udawalawe-safari" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                            <span>View Repository</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION & WORK EXPERIENCE TIMELINES -->
+        <section class="py-16 md:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                    <!-- Left 6 Cols: Dual-Degree Education Timeline -->
+                    <div id="education" class="lg:col-span-6 space-y-8 scroll-mt-24">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Academic Background</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2.5">
+                                <i data-lucide="graduation-cap" class="w-7 h-7 text-emerald-500"></i> Dual-Degree Education
+                            </h2>
+                        </div>
+
+                        <div class="relative pl-6 border-l-2 border-emerald-500/40 space-y-8">
+                            <!-- Edu 1: BIT UoM -->
+                            <div class="relative group">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">
+                                            July 2025 – Present (Expected 2028)
+                                        </span>
+                                        <span class="text-xs font-mono text-slate-500">CODL External</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                        Bachelor of Information Technology (BIT)
+                                    </h3>
+                                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                                        University of Moratuwa — Centre for Open & Distance Learning
+                                    </p>
+                                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1 list-disc list-inside">
+                                        <li>Accredited 3-year degree covering Programming, Database Systems, Networking, Web Technologies & Software Engineering.</li>
+                                        <li>Actively engaged in student software projects and self-directed learning via the BIT online portal.</li>
+                                        <li>Completed session: <em>Mastering Time Management as a BIT Student (2025/2026)</em>.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Edu 2: BSc UoJ -->
+                            <div class="relative group">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">
+                                            2023 – 2026 (Ongoing)
+                                        </span>
+                                        <span class="text-xs font-mono text-slate-500">Internal Degree</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                        Bachelor of Science (BSc) — Physical Science
+                                    </h3>
+                                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                                        University of Jaffna
+                                    </p>
+                                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1 list-disc list-inside">
+                                        <li>Pursuing a BSc degree in Physical Science with strong focus on analytical and quantitative reasoning.</li>
+                                        <li>Building deep foundations in mathematics, physics, and applied sciences directly relevant to complex IT systems.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Edu 3: Secondary Education -->
+                            <div class="relative group">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                                    <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                                        R/Emb/Udawalawa National School
+                                    </h3>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                                            <div class="font-mono text-xs text-emerald-600 dark:text-emerald-400">2020 • G.C.E. A/L</div>
+                                            <div class="font-semibold text-slate-900 dark:text-white mt-0.5">Physical Science Stream</div>
+                                            <div class="text-slate-500 text-xs mt-0.5">Results: 2 Credits, 1 Pass</div>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800">
+                                            <div class="font-mono text-xs text-emerald-600 dark:text-emerald-400">2016 • G.C.E. O/L</div>
+                                            <div class="font-semibold text-slate-900 dark:text-white mt-0.5">Ordinary Level Exam</div>
+                                            <div class="text-slate-500 text-xs mt-0.5">Results: 7 Credits, 2 Passes</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 6 Cols: Work Experience & Extra-Curriculars -->
+                    <div id="experience" class="lg:col-span-6 space-y-8 scroll-mt-24">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Career Journey</span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1 flex items-center gap-2.5">
+                                <i data-lucide="briefcase" class="w-7 h-7 text-emerald-500"></i> Work Experience
+                            </h2>
+                        </div>
+
+                        <div class="relative pl-6 border-l-2 border-emerald-500/40 space-y-8">
+                            <!-- Exp 1: Bahrain -->
+                            <div class="relative group">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">
+                                            2022 – 2023
+                                        </span>
+                                        <span class="text-xs font-mono text-slate-500 flex items-center gap-1">
+                                            <i data-lucide="plane" class="w-3.5 h-3.5 text-emerald-500"></i> International Role • Bahrain
+                                        </span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                        Receptionist & Front-Desk Coordinator
+                                    </h3>
+                                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                                        Extrovert Cafe — Bahrain
+                                    </p>
+                                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1 list-disc list-inside">
+                                        <li>Managed front-desk operations in a fast-paced, multilingual international environment.</li>
+                                        <li>Handled scheduling, appointments, and customer inquiries with high professionalism.</li>
+                                        <li>Operated POS systems and processed cash and digital payment transactions accurately.</li>
+                                        <li>Demonstrated strong cross-cultural communication serving a diverse international clientele.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Exp 2: PC Tech Sri Lanka -->
+                            <div class="relative group">
+                                <span class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-950"></span>
+                                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-semibold">
+                                            2021 – 2022
+                                        </span>
+                                        <span class="text-xs font-mono text-slate-500">Embilipitiya, Sri Lanka</span>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                        Computer & Mobile Repair Technician
+                                    </h3>
+                                    <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                                        PC Tech — Sri Lanka
+                                    </p>
+                                    <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pt-1 list-disc list-inside">
+                                        <li>Diagnosed and resolved hardware and software faults across a wide range of desktop, laptop, and mobile devices.</li>
+                                        <li>Installed and configured operating systems, drivers, and productivity applications.</li>
+                                        <li>Provided technical guidance to customers on device usage, safety, and preventive maintenance.</li>
+                                        <li>Maintained structured repair logs and managed spare-parts inventory for operational efficiency.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Certifications & Extra-Curricular Box -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="award" class="w-5 h-5 text-emerald-500"></i> Certifications & Community Engagement
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 font-medium text-slate-800 dark:text-slate-200">
+                                    <div class="text-emerald-600 dark:text-emerald-400 font-bold mb-0.5">Community</div>
+                                    BIT Student Community Member
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 font-medium text-slate-800 dark:text-slate-200">
+                                    <div class="text-emerald-600 dark:text-emerald-400 font-bold mb-0.5">Outreach</div>
+                                    IT Awareness Programs
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 font-medium text-slate-800 dark:text-slate-200">
+                                    <div class="text-emerald-600 dark:text-emerald-400 font-bold mb-0.5">Volunteering</div>
+                                    Community Tech Support
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- REFERENCES & CONTACT SECTION -->
+        <section id="contact" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Academic & Industry References (6 Cols) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Endorsements</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Academic & Professional References</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                            Verified academic and industry supervisors available for internship or employment inquiries.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Referee 1 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                                KS
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">Mr. K. Sivarajah</h3>
+                                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Senior Lecturer / BIT Coordinator</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">University of Moratuwa (CODL)</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs">
+                                <a href="tel:+94112650301" class="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-emerald-500">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-500"></i> +94 11 265 0301
+                                </a>
+                                <a href="mailto:codl@uom.lk" class="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-emerald-500">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-500"></i> codl@uom.lk
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Referee 2 -->
+                        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                                MD
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white">Mr. M. Dinesh</h3>
+                                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Owner & CEO</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">PC Tech — Embilipitiya, Sri Lanka</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-xs">
+                                <a href="tel:+94770197888" class="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-emerald-500">
+                                    <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-500"></i> +94 77 019 7888
+                                </a>
+                                <a href="mailto:pctech.embilipitiya@gmail.com" class="flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-emerald-500 truncate">
+                                    <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-500 shrink-0"></i> pctech.embilipitiya@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Copilot Markdown Callout Banner -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-900/40 via-slate-900 to-teal-900/40 border border-emerald-500/30 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Ready for GitHub Copilot</div>
+                            <h4 class="font-bold text-base">Need the raw Markdown file for your repo?</h4>
+                            <p class="text-xs text-slate-300">Grab the complete enhanced <code class="font-mono text-emerald-300">portfolio.md</code> with one click.</p>
+                        </div>
+                        <button onclick="openMarkdownModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition-colors">
+                            Open Markdown File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Card (6 Cols) -->
+                <div class="lg:col-span-6">
+                    <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-6">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">Get In Touch</span>
+                            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Let's Discuss Internship Opportunities</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                Fill out the quick message composer below to generate a pre-formatted email directly to <strong>wijesekaragwtm@gmail.com</strong>.
+                            </p>
+                        </div>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Your Name</label>
+                                    <input type="text" id="sender-name" required placeholder="Recruiter / Hiring Manager" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
+                                </div>
+                                <div>
+                                    <label for="sender-org" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Company / Organization</label>
+                                    <input type="text" id="sender-org" placeholder="Tech Company Ltd." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="sender-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Subject</label>
+                                <input type="text" id="sender-subject" required value="IT / Software Engineering Internship Opportunity" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1.5">Message</label>
+                                <textarea id="sender-message" rows="4" required placeholder="Hi Thushan, we reviewed your portfolio and would love to schedule an interview..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                                <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 text-sm transition-all">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Compose Email</span>
+                                </button>
+                                <button type="button" onclick="copyText('wijesekaragwtm@gmail.com', 'Email address copied!')" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy Email</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span>© 2026 <strong>Thushan Menaka Wijesekara</strong>. Built for GitHub Pages & Copilot.</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/Wijesekaragwtm" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-500 transition-colors">GitHub</a>
+                <a href="mailto:wijesekaragwtm@gmail.com" class="hover:text-emerald-500 transition-colors">Email</a>
+                <button onclick="openMarkdownModal()" class="hover:text-emerald-500 transition-colors font-mono">portfolio.md</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COPILOT / MARKDOWN SOURCE MODAL -->
+    <div id="markdown-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
+                        <i data-lucide="file-code" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white">Enhanced <code class="font-mono text-emerald-500">portfolio.md</code> for GitHub Copilot</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Upload this file to your repository or feed it directly to GitHub Copilot Workspace</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyMarkdownSource()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-colors">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Copy Markdown</span>
+                    </button>
+                    <button onclick="downloadMarkdownFile()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download .md</span>
+                    </button>
+                    <button onclick="closeMarkdownModal()" aria-label="Close Modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Code Content -->
+            <div class="p-6 overflow-y-auto font-mono text-xs sm:text-sm bg-slate-950 text-slate-200 leading-relaxed select-all">
+                <pre id="markdown-raw-content" class="whitespace-pre-wrap break-words"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Complete Enhanced Markdown Content for Copilot
+        const PORTFOLIO_MARKDOWN = `# Thushan Menaka Wijesekara
+
+**IT Intern Candidate | Full-Stack Web Developer | BIT & BSc Dual-Degree Undergraduate**
+
+> **🤖 GitHub Copilot Portfolio Prompt:**
+> *Use this Markdown document as the single source of truth to generate, update, or maintain a modern, responsive personal portfolio website for Thushan Menaka Wijesekara. Use an Emerald-Slate color palette (\`#10b981\` / \`#059669\` accents on \`#0f172a\` dark background), include interactive project cards, animated skill bars, a dual-degree timeline, and direct contact links.*
+
+* **Legal Name:** Gajasinghe Wijesekara Thushan Menaka Wijesekara
+* **Tagline:** Bridging analytical Physical Science foundations with practical Software Engineering and IT Infrastructure solutions.
+* **Location:** 42 R.E.T Junction, Udawalawa, Sri Lanka
+* **Phone:** +94 78 254 9500
+* **Email:** [wijesekaragwtm@gmail.com](mailto:wijesekaragwtm@gmail.com)
+* **Academic Affiliations:** BIT @ University of Moratuwa | BSc @ University of Jaffna
+* **Portfolio Links:** [GitHub (@Wijesekaragwtm)](https://github.com/Wijesekaragwtm) | [Udawalawe Safari Repo](https://github.com/Wijesekaragwtm/udawalawe-safari)
+
+---
+
+## About Me (Professional Summary)
+
+I am a driven, adaptable, and technically versatile IT undergraduate simultaneously pursuing a **Bachelor of Information Technology (BIT)** at the University of Moratuwa and a **Bachelor of Science (Physical Science)** at the University of Jaffna. This dual-degree path equips me with a rare combination of rigorous mathematical/analytical problem-solving and practical software engineering expertise.
+
+With hands-on industry experience ranging from hardware/software diagnostics in Sri Lanka to managing front-desk operations in a fast-paced, multicultural environment in Bahrain, I bring strong cross-cultural communication, resilience, and a customer-first mindset to technical teams. I enjoy building database-driven web applications that solve real-world operational problems—such as my custom Chemical Lab Inventory System inspired by my university science coursework. I am actively seeking an **IT / Software Engineering Internship** where I can contribute to web development, system analysis, or IT infrastructure projects while continuing to grow as an engineer.
+
+---
+
+## What I Do (Core Competencies)
+
+* **Web Application Development:** Designing and building responsive, database-driven web applications using PHP, MySQL, HTML5, CSS3, and JavaScript with clean user interfaces and secure authentication.
+* **Database Design & Management:** Structuring normalized relational databases, writing optimized SQL queries, and maintaining data integrity for inventory, logging, and reporting systems.
+* **Technical Support & IT Infrastructure:** Diagnosing complex hardware/software faults, configuring operating systems, managing preventive maintenance, and supporting end-users effectively.
+* **System Analysis & Problem Solving:** Leveraging strong quantitative reasoning from physical sciences to analyze workflows, identify bottlenecks, and digitize manual processes.
+
+---
+
+## Technical & Professional Skills
+
+### Core Technical Proficiencies
+* **PHP / Full-Stack Web Development:** 90%
+* **HTML5, CSS3 & Responsive UI Design:** 88%
+* **PC & Mobile Hardware Diagnostics / Tech Support:** 88%
+* **MS Office Suite & Data Operations:** 85%
+* **MySQL & Relational Database Design:** 82%
+
+### Programming & Web Technologies
+* **Languages:** PHP, Python, Java, C#, SQL, JavaScript
+* **Frontend:** HTML5, CSS3, Tailwind CSS, Responsive Web Design, UI/UX Fundamentals
+* **Backend & Databases:** MySQL, Relational Database Design, CRUD Operations, Role-Based Access Control (RBAC), Session Authentication, GitHub Actions/Pages
+
+### IT Systems, Hardware & Tools
+* **Technical Support:** PC & Mobile Hardware Troubleshooting, OS Installation & Configuration, Driver & Software Deployment, Preventive Maintenance
+* **Productivity & Management:** MS Office Suite, POS Systems, Data Entry & Structured Logging, Project Management, Network Administration Fundamentals
+
+### Soft Skills
+* Leadership & Teamwork
+* Strategic Planning
+* Time Management (Dual-Degree Scholar)
+* Analytical Problem Solving
+* Cross-Cultural Communication
+* Customer Service Excellence
+
+### Spoken Languages
+* **Sinhala:** Native / Bilingual Proficiency
+* **English:** Full Professional Working Proficiency
+* **Arabic:** Basic Conversational Proficiency *(Gained through international work experience in Bahrain)*
+
+---
+
+## Featured Projects & Academic Work
+
+### 1. Chemical Lab Inventory & Tracking System *(2025 – Present)*
+**Role:** Full-Stack Developer | *Personal & BIT 1st-Year Capstone Project*
+* **Problem Statement:** University and research chemical laboratories often struggle with manual stock tracking, leading to misplaced reagents, unnoticed chemical expirations, and compliance risks.
+* **Solution:** Engineered a web-based inventory management system tailored for laboratory staff and administrators to digitize chemical stock, usage logs, expiry tracking, and supplier records.
+* **Key Features:**
+  * **Security & Access Control:** User authentication and Role-Based Access Control (RBAC).
+  * **Automated Alerts & Reporting:** Expiry tracking and automated usage audit report generation.
+  * **Database Architecture:** Normalized MySQL relational database linking chemical batches, suppliers, and daily logs.
+  * **Responsive UI:** Built with HTML5 and CSS3 for clean usability across lab devices.
+* **Tech Stack:** \`PHP\` \`MySQL\` \`HTML5\` \`CSS3\` \`RBAC\` \`System Analysis\`
+
+### 2. Udawalawe Safari Web Platform (\`udawalawe-safari\`) *(2025 – Present)*
+**Role:** Web Designer & Developer | *Local Tourism & Digital Presence Initiative*
+* **Repository:** [github.com/Wijesekaragwtm/udawalawe-safari](https://github.com/Wijesekaragwtm/udawalawe-safari)
+* **Overview:** Designed and developed a modern web platform showcasing local wildlife safari tours and visitor experiences in Udawalawa, Sri Lanka.
+* **Tech Stack:** \`HTML5\` \`CSS3\` \`JavaScript\` \`GitHub Pages\` \`GitHub Actions\`
+
+---
+
+## Work Experience
+
+### Receptionist | Extrovert Cafe – Bahrain *(2022 – 2023)*
+* Managed front-desk operations in a fast-paced, multilingual international environment.
+* Handled scheduling, appointments, and customer inquiries with professionalism.
+* Operated POS systems and processed cash and digital payment transactions accurately.
+* Demonstrated strong cross-cultural communication serving a diverse international clientele.
+
+### Computer & Mobile Repair Technician | PC Tech – Sri Lanka *(2021 – 2022)*
+* Diagnosed and resolved hardware and software faults across a wide range of devices.
+* Installed and configured operating systems, drivers, and productivity applications.
+* Provided technical guidance to customers on device usage, safety, and preventive maintenance.
+* Maintained structured repair logs and managed spare-parts inventory for operational efficiency.
+
+---
+
+## Education (Dual-Degree Track)
+
+### Bachelor of Information Technology (BIT) – External *(July 2025 – Present)*
+**University of Moratuwa – Centre for Open & Distance Learning (CODL)** | *Expected Graduation: 2028*
+* Accredited 3-year degree covering Programming, Database Systems, Networking, Web Technologies & Software Engineering.
+* Actively engaged in student projects and self-directed learning via the BIT online portal.
+* Completed session: *Mastering Time Management as a BIT Student (2025/2026)*.
+
+### Bachelor of Science (BSc) – Physical Science *(2023 – 2026)*
+**University of Jaffna** | *Ongoing*
+* Pursuing a BSc degree in Physical Science with focus on analytical and quantitative reasoning.
+* Building strong foundations in mathematics, physics, and applied sciences relevant to IT systems.
+
+### Secondary Education
+**R/Emb/Udawalawa National School**
+* **G.C.E. Advanced Level (A/L) – Physical Science Stream (2020):** Results: 2 Credits, 1 Pass
+* **G.C.E. Ordinary Level (O/L) (2016):** Results: 7 Credits, 2 Passes
+
+---
+
+## Extra-Curricular & Community Engagement
+* **BIT Student Community:** Active peer contributor.
+* **IT Awareness Programs:** Promoting digital literacy.
+* **Community Tech Support:** Volunteer hardware/software troubleshooting.
+
+---
+
+## References
+
+**Mr. K. Sivarajah**
+*Senior Lecturer / BIT Coordinator*
+University of Moratuwa — CODL
+* **Phone:** +94 11 265 0301
+* **Email:** codl@uom.lk
+
+**Mr. M. Dinesh**
+*Owner & CEO*
+PC Tech — Embilipitiya, Sri Lanka
+* **Phone:** +94 77 019 7888
+* **Email:** pctech.embilipitiya@gmail.com`;
+
+        // Initialize Lucide Icons and Markdown Content
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const rawPre = document.getElementById('markdown-raw-content');
+            if (rawPre) {
+                rawPre.textContent = PORTFOLIO_MARKDOWN;
+            }
+            initTheme();
+            initMobileMenu();
+        });
+
+        // Theme Toggle Logic
+        function initTheme() {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const lightIcon = document.getElementById('theme-icon-light');
+            const darkIcon = document.getElementById('theme-icon-dark');
+            const htmlEl = document.documentElement;
+
+            function syncIcons() {
+                if (htmlEl.classList.contains('dark')) {
+                    lightIcon.classList.remove('hidden');
+                    darkIcon.classList.add('hidden');
+                } else {
+                    lightIcon.classList.add('hidden');
+                    darkIcon.classList.remove('hidden');
+                }
+            }
+            syncIcons();
+
+            toggleBtn.addEventListener('click', () => {
+                htmlEl.classList.toggle('dark');
+                syncIcons();
+            });
+        }
+
+        // Mobile Navigation Drawer Logic
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        }
+
+        // Modal Controls
+        function openMarkdownModal() {
+            const modal = document.getElementById('markdown-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeMarkdownModal() {
+            const modal = document.getElementById('markdown-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById('markdown-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'markdown-modal') {
+                closeMarkdownModal();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMarkdownModal();
+        });
+
+        // Clipboard Helper (compatible with iframe restrictions)
+        function copyText(text, successMessage) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage || 'Copied to clipboard!');
+            } catch (err) {
+                showToast('Press Ctrl+C to copy the selected text.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyMarkdownSource() {
+            copyText(PORTFOLIO_MARKDOWN, 'Enhanced portfolio.md copied to clipboard!');
+        }
+
+        function downloadMarkdownFile() {
+            const blob = new Blob([PORTFOLIO_MARKDOWN], { type: 'text/markdown;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'portfolio.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloading portfolio.md...');
+        }
+
+        // Contact Form Mailto Generator
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const org = document.getElementById('sender-org').value.trim();
+            const subject = document.getElementById('sender-subject').value.trim();
+            const message = document.getElementById('sender-message').value.trim();
+
+            const headerLine = org ? `From: ${name} (${org})\n\n` : `From: ${name}\n\n`;
+            const mailtoUrl = `mailto:wijesekaragwtm@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(headerLine + message)}`;
+            window.location.href = mailtoUrl;
+            showToast('Opening your email client...');
+        }
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
 </html>
