@@ -1,0 +1,31 @@
+<svg width="800" height="900" viewBox="0 0 800 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="120" x2="720" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F766E"/>
+      <stop offset="1" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="250" y1="430" x2="580" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B3B43"/>
+      <stop offset="1" stop-color="#123D4F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="900" fill="url(#bg)"/>
+  <circle cx="400" cy="193" r="138" fill="#F5E7D8"/>
+  <path d="M293 190C293 142.399 332.399 103 380 103H420C467.601 103 507 142.399 507 190V206C507 250.183 470.183 287 426 287H374C329.817 287 293 250.183 293 206V190Z" fill="#111827"/>
+  <path d="M247 716C247 596.427 338.427 505 458 505H552C671.573 505 763 596.427 763 716V900H247V716Z" fill="url(#shirt)"/>
+  <path d="M130 716C130 596.427 221.427 505 341 505H431C550.573 505 642 596.427 642 716V900H130V716Z" fill="#0F172A" fill-opacity="0.22"/>
+  <path d="M283 307H517C560.078 307 595 341.922 595 385V534C595 577.078 560.078 612 517 612H283C239.922 612 205 577.078 205 534V385C205 341.922 239.922 307 283 307Z" fill="#F5E7D8"/>
+  <circle cx="401" cy="212" r="126" fill="#F5E7D8"/>
+  <path d="M299 369C299 321.399 336.399 283 384 283H420C467.601 283 505 321.399 505 369V383C505 430.601 467.601 468 420 468H384C336.399 468 299 430.601 299 383V369Z" fill="#111827"/>
+  <path d="M322 446C335.503 420.495 362.338 405 392.5 405C422.662 405 449.497 420.495 463 446L474 539H311L322 446Z" fill="#F5E7D8"/>
+  <path d="M283 612H517L579 900H221L283 612Z" fill="url(#shirt)"/>
+  <path d="M334 606H431V900H334V606Z" fill="#0B2031" fill-opacity="0.15"/>
+  <path d="M250 640L332 563H474L550 640L520 900H282L250 640Z" fill="#0E2430" fill-opacity="0.15"/>
+  <rect x="278" y="349" width="18" height="90" rx="9" fill="#D69F73"/>
+  <rect x="504" y="349" width="18" height="90" rx="9" fill="#D69F73"/>
+  <circle cx="360" cy="212" r="12" fill="#111827"/>
+  <circle cx="444" cy="212" r="12" fill="#111827"/>
+  <path d="M367 262C385 278 416 278 434 262" stroke="#B56352" stroke-width="8" stroke-linecap="round"/>
+</svg>
+
